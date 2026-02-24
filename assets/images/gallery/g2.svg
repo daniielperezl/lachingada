@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400">
+  <defs>
+    <linearGradient id="gg2" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#1B7A4A"/>
+      <stop offset="100%" style="stop-color:#2ECC71"/>
+    </linearGradient>
+    <radialGradient id="gr2" cx="50%" cy="35%" r="55%">
+      <stop offset="0%" style="stop-color:rgba(255,255,255,0.12)"/>
+      <stop offset="100%" style="stop-color:rgba(0,0,0,0.25)"/>
+    </radialGradient>
+  </defs>
+  <rect width="400" height="400" fill="url(#gg2)"/>
+  <rect width="400" height="400" fill="url(#gr2)"/>
+  <text x="200" y="210" text-anchor="middle" font-size="120">🍹</text>
+  <rect x="0" y="320" width="400" height="80" fill="rgba(0,0,0,0.5)"/>
+  <text x="200" y="352" text-anchor="middle" font-family="Georgia,serif" font-size="18" font-weight="bold" fill="white">Margaritas Artesanales</text>
+  <text x="200" y="378" text-anchor="middle" font-family="Arial,sans-serif" font-size="10" fill="rgba(255,255,255,0.6)" letter-spacing="3">LA CHINGADA</text>
+</svg>

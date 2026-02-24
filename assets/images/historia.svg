@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 500" width="600" height="500">
+  <defs>
+    <linearGradient id="hg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#2c1408"/>
+      <stop offset="100%" style="stop-color:#4a2010"/>
+    </linearGradient>
+    <linearGradient id="hg2" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#C0392B"/>
+      <stop offset="100%" style="stop-color:#E67E22"/>
+    </linearGradient>
+  </defs>
+  <!-- Fondo interior de restaurante -->
+  <rect width="600" height="500" fill="url(#hg)"/>
+  <!-- Pared trasera más clara -->
+  <rect x="0" y="0" width="600" height="350" fill="#3d1f0a"/>
+  <!-- Piso -->
+  <rect x="0" y="350" width="600" height="150" fill="#2c1408"/>
+  <!-- Línea horizonte -->
+  <line x1="0" y1="350" x2="600" y2="350" stroke="rgba(230,126,34,0.3)" stroke-width="2"/>
+  <!-- Mesa con mantel -->
+  <rect x="150" y="280" width="300" height="180" rx="8" fill="#8B4513"/>
+  <rect x="155" y="285" width="290" height="170" rx="6" fill="#FAF0E6"/>
+  <!-- Plato principal en la mesa -->
+  <ellipse cx="300" cy="370" rx="90" ry="20" fill="#ddd"/>
+  <ellipse cx="300" cy="368" rx="80" ry="17" fill="white"/>
+  <!-- Comida en el plato (tacos estilizados) -->
+  <ellipse cx="280" cy="368" rx="25" ry="12" fill="#8B6914" transform="rotate(-10,280,368)"/>
+  <ellipse cx="310" cy="370" rx="25" ry="12" fill="#8B6914" transform="rotate(5,310,370)"/>
+  <ellipse cx="295" cy="360" rx="20" ry="8" fill="#C0392B" opacity="0.6"/>
+  <!-- Decoración del mantel -->
+  <line x1="155" y1="350" x2="445" y2="350" stroke="url(#hg2)" stroke-width="2" opacity="0.5"/>
+  <!-- Velas -->
+  <rect x="240" y="290" width="8" height="30" rx="2" fill="#F5F5DC"/>
+  <ellipse cx="244" cy="288" rx="4" ry="6" fill="#FFD700" opacity="0.9"/>
+  <rect x="350" y="292" width="8" height="28" rx="2" fill="#F5F5DC"/>
+  <ellipse cx="354" cy="290" rx="4" ry="6" fill="#FFD700" opacity="0.9"/>
+  <!-- Copa de vino -->
+  <path d="M185 340 Q185 310 200 300 Q215 310 215 340 Z" fill="rgba(192,57,43,0.7)"/>
+  <rect x="196" y="340" width="8" height="20" fill="#aaa"/>
+  <ellipse cx="200" cy="360" rx="15" ry="3" fill="#888"/>
+  <!-- Sillas -->
+  <rect x="80" y="310" width="60" height="80" rx="8" fill="#6B3A2A"/>
+  <rect x="80" y="305" width="60" height="15" rx="4" fill="#5A2D1A"/>
+  <rect x="460" y="310" width="60" height="80" rx="8" fill="#6B3A2A"/>
+  <rect x="460" y="305" width="60" height="15" rx="4" fill="#5A2D1A"/>
+  <!-- Cuadros en la pared -->
+  <rect x="60" y="60" width="120" height="90" rx="4" fill="#1a0a05" stroke="url(#hg2)" stroke-width="2"/>
+  <text x="120" y="115" text-anchor="middle" font-size="35">🌮</text>
+  <rect x="420" y="80" width="100" height="75" rx="4" fill="#1a0a05" stroke="url(#hg2)" stroke-width="2"/>
+  <text x="470" y="127" text-anchor="middle" font-size="28">🇲🇽</text>
+  <!-- Plantas decorativas -->
+  <text x="20" y="300" font-size="50">🌵</text>
+  <text x="530" y="310" font-size="45">🌿</text>
+  <!-- Texto identificativo -->
+  <rect x="0" y="440" width="600" height="60" fill="rgba(0,0,0,0.4)"/>
+  <text x="300" y="462" text-anchor="middle" font-family="Georgia,serif" font-size="14" fill="rgba(250,240,230,0.7)" letter-spacing="2">DESDE 2018</text>
+  <text x="300" y="485" text-anchor="middle" font-family="Georgia,serif" font-size="18" fill="url(#hg2)" font-weight="bold">La Chingada · Cartagena</text>
+</svg>

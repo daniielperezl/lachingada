@@ -1,0 +1,14 @@
+# Protección del directorio de uploads
+# No ejecutar PHP ni mostrar lista de archivos
+Options -Indexes
+
+<FilesMatch "\.(php|php3|php4|php5|phtml|pl|py|jsp|asp|sh|cgi)$">
+    Order Allow,Deny
+    Deny from all
+</FilesMatch>
+
+# Solo permitir imágenes y archivos de contenido
+<FilesMatch "\.(jpg|jpeg|png|gif|webp|svg|pdf|doc|docx|mp4|webm)$">
+    Order Allow,Deny
+    Allow from all
+</FilesMatch>

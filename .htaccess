@@ -1,0 +1,104 @@
+# ============================================================
+# La Chingada - Restaurante Mexicano
+# Configuración Apache: URLs limpias + Seguridad
+# ============================================================
+
+Options -Indexes
+Options -MultiViews
+
+# Habilitar módulo de reescritura
+RewriteEngine On
+
+# -------------------------------------------------------
+# SEGURIDAD: Bloquear acceso a archivos sensibles
+# -------------------------------------------------------
+<FilesMatch "(config\.php|\.env|composer\.json|composer\.lock|package\.json|\.git)">
+    Order Allow,Deny
+    Deny from all
+</FilesMatch>
+
+# Bloquear acceso directo a includes
+<IfModule mod_rewrite.c>
+    RewriteRule ^includes/ - [F,L]
+</IfModule>
+
+# -------------------------------------------------------
+# HEADERS DE SEGURIDAD
+# -------------------------------------------------------
+<IfModule mod_headers.c>
+    Header set X-Content-Type-Options "nosniff"
+    Header set X-Frame-Options "SAMEORIGIN"
+    Header set X-XSS-Protection "1; mode=block"
+    Header set Referrer-Policy "strict-origin-when-cross-origin"
+    Header set Permissions-Policy "geolocation=(), microphone=(), camera=()"
+    # Eliminar firma del servidor
+    Header unset Server
+    Header unset X-Powered-By
+</IfModule>
+
+<IfModule mod_headers.c>
+    Header always unset X-Powered-By
+</IfModule>
+
+# -------------------------------------------------------
+# URLs LIMPIAS (sin .php)
+# -------------------------------------------------------
+<IfModule mod_rewrite.c>
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteCond %{REQUEST_FILENAME}.php -f
+    RewriteRule ^([^/]+)/?$ $1.php [L]
+</IfModule>
+
+# Redirigir index.php a /
+<IfModule mod_rewrite.c>
+    RewriteCond %{THE_REQUEST} ^[A-Z]{3,9}\ /index\.php
+    RewriteRule ^index\.php$ / [R=301,L]
+</IfModule>
+
+# -------------------------------------------------------
+# SITEMAP Y ROBOTS
+# -------------------------------------------------------
+<IfModule mod_rewrite.c>
+    RewriteRule ^sitemap\.xml$ sitemap.php [L]
+    RewriteRule ^robots\.txt$ robots.php [L]
+</IfModule>
+
+# -------------------------------------------------------
+# CACHÉ Y COMPRESIÓN
+# -------------------------------------------------------
+<IfModule mod_expires.c>
+    ExpiresActive On
+    ExpiresByType image/jpg "access plus 1 year"
+    ExpiresByType image/jpeg "access plus 1 year"
+    ExpiresByType image/gif "access plus 1 year"
+    ExpiresByType image/png "access plus 1 year"
+    ExpiresByType image/svg+xml "access plus 1 year"
+    ExpiresByType image/webp "access plus 1 year"
+    ExpiresByType text/css "access plus 1 month"
+    ExpiresByType application/javascript "access plus 1 month"
+    ExpiresByType text/javascript "access plus 1 month"
+</IfModule>
+
+<IfModule mod_deflate.c>
+    AddOutputFilterByType DEFLATE text/html text/plain text/xml text/css application/javascript
+</IfModule>
+
+# -------------------------------------------------------
+# PROTEGER ARCHIVO .HTACCESS
+# -------------------------------------------------------
+<Files .htaccess>
+    Order Allow,Deny
+    Deny from all
+</Files>
+
+# -------------------------------------------------------
+# PHP: Configuración de seguridad
+# -------------------------------------------------------
+<IfModule mod_php8.c>
+    php_flag display_errors Off
+    php_flag log_errors On
+    php_value upload_max_filesize 6M
+    php_value post_max_size 8M
+    php_value max_execution_time 60
+</IfModule>
